@@ -15,6 +15,7 @@ import {
   Boxes,
   ShieldCheck,
   KeyRound,
+  BarChart3,
 } from 'lucide-react';
 
 interface UsuarioLogado {
@@ -44,6 +45,7 @@ export default function Topbar() {
     { name: 'Clientes', href: '/clientes', icon: Users },
     { name: 'POS', href: '/pos', icon: ShoppingCart },
     { name: 'Histórico', href: '/historico', icon: History },
+    { name: 'Relatórios', href: '/relatorios', icon: BarChart3 },
     ...(usuario?.papel === 'ADMINISTRADOR'
       ? [{ name: 'Utilizadores', href: '/utilizadores', icon: ShieldCheck }]
       : []),
