@@ -14,6 +14,7 @@ import {
   LogOut,
   Boxes,
   ShieldCheck,
+  KeyRound,
 } from 'lucide-react';
 
 interface UsuarioLogado {
@@ -97,6 +98,13 @@ export default function Topbar() {
               </span>
               <span className="text-[10px] text-emerald-400 font-medium">&bull; Ligado</span>
             </div>
+            <Link
+              href="/alterar-password"
+              title="Alterar password"
+              className="w-8 h-8 rounded-full bg-slate-800 hover:bg-indigo-600 hover:text-white text-gray-300 flex items-center justify-center transition"
+            >
+              <KeyRound className="w-4 h-4" />
+            </Link>
             <button
               onClick={handleLogout}
               title="Terminar Sessão"
