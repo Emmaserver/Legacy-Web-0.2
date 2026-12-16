@@ -15,9 +15,13 @@ export async function apiFetch<T>(endpoint: string, options: RequestInit = {}): 
     headers,
   });
 
-  if (response.status === 401) {
+  // No login, 401 significa credenciais erradas (não sessão expirada)
+  const eLogin = endpoint.startsWith('/auth/login');
+
+  if (response.status === 401 && !eLogin) {
     if (typeof window !== 'undefined') {
       localStorage.removeItem('token');
+      localStorage.removeItem('user');
       window.location.href = '/login';
     }
     throw new Error('Sessão expirada. Por favor, faça login novamente.');
@@ -25,7 +29,12 @@ export async function apiFetch<T>(endpoint: string, options: RequestInit = {}): 
 
   if (!response.ok) {
     const errorData = await response.json().catch(() => ({}));
-    throw new Error(errorData.message || `Erro na requisição: ${response.statusText}`);
+    const mensagem = Array.isArray(errorData.message) ? errorData.message.join('. ') : errorData.message;
+    throw new Error(
+      eLogin && response.status === 401
+        ? 'Email ou password incorretos.'
+        : mensagem || `Erro na requisição: ${response.statusText}`,
+    );
   }
 
   return response.json();
