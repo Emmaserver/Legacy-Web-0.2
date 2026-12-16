@@ -53,7 +53,7 @@ export default function EditarProdutoPage() {
       try {
         const [produto, catsResultado] = await Promise.all([
         apiFetch<Produto>(`/products/${id}`),
-        apiFetch<RespostaPaginada<Categoria>>('/categories'),
+        apiFetch<RespostaPaginada<Categoria>>('/categories?limit=1000'),
         ]);
         setNome(produto.nome);
         setSku(produto.sku ?? '');

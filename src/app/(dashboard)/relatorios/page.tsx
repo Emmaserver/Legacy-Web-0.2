@@ -132,7 +132,7 @@ export default function RelatoriosPage() {
 
   async function carregarClientes() {
     try {
-      const r = await apiFetchPaginated<Cliente>('/clients?limit=100');
+      const r = await apiFetchPaginated<Cliente>('/clients?limit=1000');
       setClientes(r);
     } catch (err) {
       setErroCliente(err instanceof Error ? err.message : 'Erro ao carregar clientes.');

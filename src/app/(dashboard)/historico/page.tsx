@@ -50,7 +50,7 @@ export default function HistoricoPage() {
   async function carregar() {
     try {
       setCarregando(true);
-      const resultado = await apiFetch<RespostaPaginada<Venda>>('/sales');
+      const resultado = await apiFetch<RespostaPaginada<Venda>>('/sales?limit=1000');
       setVendas(resultado.data);
     } catch (err) {
       setErro(err instanceof Error ? err.message : 'Erro ao carregar histórico.');

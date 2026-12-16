@@ -82,8 +82,8 @@ export default function Sidebar() {
             <Boxes className="w-5 h-5" />
           </div>
           <div className={label}>
-            <p className="text-sm font-bold text-indigo-400 leading-none">Gestão & Vendas</p>
-            <span className="text-[10px] text-gray-400">Plataforma Legacy</span>
+            <p className="text-sm font-bold text-indigo-400 leading-none">ROFUJO</p>
+            <span className="text-[10px] text-gray-400">Plataforma de gestão</span>
           </div>
         </div>
 

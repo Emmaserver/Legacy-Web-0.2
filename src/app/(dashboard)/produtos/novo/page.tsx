@@ -35,7 +35,7 @@ export default function NovoProdutoPage() {
   const [categoryId, setCategoryId] = useState('');
 
 useEffect(() => {
-  apiFetch<RespostaPaginada<Categoria>>('/categories')
+  apiFetch<RespostaPaginada<Categoria>>('/categories?limit=1000')
     .then((resultado) => {
       setCategorias(resultado.data);
       if (resultado.data.length > 0) setCategoryId(resultado.data[0].id);

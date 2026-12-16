@@ -16,6 +16,7 @@ import {
   ShieldCheck,
   KeyRound,
   BarChart3,
+  ScrollText,
 } from 'lucide-react';
 
 interface UsuarioLogado {
@@ -47,7 +48,10 @@ export default function Topbar() {
     { name: 'Histórico', href: '/historico', icon: History },
     { name: 'Relatórios', href: '/relatorios', icon: BarChart3 },
     ...(usuario?.papel === 'ADMINISTRADOR'
-      ? [{ name: 'Utilizadores', href: '/utilizadores', icon: ShieldCheck }]
+      ? [
+          { name: 'Utilizadores', href: '/utilizadores', icon: ShieldCheck },
+          { name: 'Auditoria', href: '/auditoria', icon: ScrollText },
+        ]
       : []),
   ];
 
@@ -67,8 +71,8 @@ export default function Topbar() {
               <Boxes className="w-6 h-6" />
             </div>
             <div>
-              <h1 className="text-lg font-bold text-indigo-400 leading-none">Gestão & Vendas</h1>
-              <span className="text-xs text-gray-400">Plataforma Legacy</span>
+              <h1 className="text-lg font-bold text-indigo-400 leading-none">ROFUJO</h1>
+              <span className="text-xs text-gray-400">Plataforma de gestão</span>
             </div>
           </div>
 

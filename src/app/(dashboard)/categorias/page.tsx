@@ -31,7 +31,7 @@ export default function CategoriasPage() {
   async function carregar() {
     try {
       setCarregando(true);
-      const resultado = await apiFetch<RespostaPaginada<Categoria>>('/categories');
+      const resultado = await apiFetch<RespostaPaginada<Categoria>>('/categories?limit=1000');
       setCategorias(resultado.data);
     } catch (err) {
       setErro(err instanceof Error ? err.message : 'Erro ao carregar categorias.');

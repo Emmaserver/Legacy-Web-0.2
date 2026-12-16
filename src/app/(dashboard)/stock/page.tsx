@@ -34,7 +34,7 @@ export default function StockPage() {
     try {
       setCarregando(true);
       
-      const resultado = await apiFetch<RespostaPaginada<Produto>>('/products');
+      const resultado = await apiFetch<RespostaPaginada<Produto>>('/products?limit=1000');
       setProdutos(resultado.data);
     } catch (err) {
       setErro(err instanceof Error ? err.message : 'Erro ao carregar produtos.');

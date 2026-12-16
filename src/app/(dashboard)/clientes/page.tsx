@@ -39,7 +39,7 @@ export default function ClientesPage() {
   async function carregar() {
     try {
       setCarregando(true);
-      const resultado = await apiFetch<RespostaPaginada<Cliente>>('/clients');
+      const resultado = await apiFetch<RespostaPaginada<Cliente>>('/clients?limit=1000');
       setClientes(resultado.data);
     } catch (err) {
       setErro(err instanceof Error ? err.message : 'Erro ao carregar clientes.');

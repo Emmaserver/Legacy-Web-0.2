@@ -57,8 +57,8 @@ export default function PosPage() {
     async function carregar() {
       try {
         const [prodsResultado, clisResultado] = await Promise.all([
-        apiFetch<RespostaPaginada<Produto>>('/products'),
-        apiFetch<RespostaPaginada<Cliente>>('/clients'),
+        apiFetch<RespostaPaginada<Produto>>('/products?limit=1000'),
+        apiFetch<RespostaPaginada<Cliente>>('/clients?limit=1000'),
         ]);
         setProdutos(prodsResultado.data.filter((p) => p.estado === 'ATIVO'));
         setClientes(clisResultado.data.filter((c) => c.estado === 'ATIVO'));
@@ -154,7 +154,7 @@ export default function PosPage() {
       setCarrinho([]);
       setClienteId('');
       setValorPago('');
-      const prodsResultado = await apiFetch<RespostaPaginada<Produto>>('/products');
+      const prodsResultado = await apiFetch<RespostaPaginada<Produto>>('/products?limit=1000');
       setProdutos(prodsResultado.data.filter((p) => p.estado === 'ATIVO'));
     } catch (err) {
       setErro(err instanceof Error ? err.message : 'Erro ao registar venda.');

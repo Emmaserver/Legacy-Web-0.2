@@ -30,6 +30,7 @@ export async function apiFetch<T>(endpoint: string, options: RequestInit = {}): 
 
   return response.json();
 }
+
 interface PaginatedResponse<T> {
   data: T[];
   total: number;
@@ -38,7 +39,13 @@ interface PaginatedResponse<T> {
   totalPages: number;
 }
 
+// Para listas de seleção e tabelas pequenas: pede até 1000 itens de uma vez.
+const LIMITE_LISTAS = 1000;
+
 export async function apiFetchPaginated<T>(endpoint: string, options: RequestInit = {}): Promise<T[]> {
-  const resultado = await apiFetch<PaginatedResponse<T>>(endpoint, options);
+  const url = endpoint.includes('limit=')
+    ? endpoint
+    : `${endpoint}${endpoint.includes('?') ? '&' : '?'}limit=${LIMITE_LISTAS}`;
+  const resultado = await apiFetch<PaginatedResponse<T>>(url, options);
   return resultado.data;
 }
